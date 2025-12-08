@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="aosp" fetch="https://android.googlesource.com/" />
+  <remote name="mmi" fetch="https://github.com/MotorolaMobilityLLC/" revision="andriod-15-release-vvob35" clone-depth="1" />
+  <remote name="me" fetch="https://github.com/nisel11/" revision="andriod-15-release-vvob35" clone-depth="1" />
+  
+  <default revision="android15-release" remote="aosp" sync-j="4" />
+
+  <!-- Build -->
+  <project path="build/kernel" name="kernel-build-kernel" remote="mmi" >
+    <linkfile src="kleaf/bazel.sh" dest="tools/bazel" />
+    <linkfile src="build_test.sh" dest="build/build_test.sh" />
+    <linkfile src="config.sh" dest="build/config.sh" />
+  </project>
+  <project path="build/bazel_common_rules" name="platform/build/bazel_common_rules" />
+  <project path="build/bazel_mgk_rules" name="kernel-build-bazel_mgk_rules" remote="me" >
+    <linkfile src="BUILD.bazel" dest="BUILD" />
+    <linkfile src="kleaf/bazel.WORKSPACE" dest="WORKSPACE" />
+  </project>
+
+  <!-- kernel and modules -->
+  <project path="kernel-6.6" name="kernel/common" revision="android15-6.6-2025-10" > <!-- lagos doesn't have pushed kernel source -->
+    <linkfile src="build.config.constants" dest="build.config.constants" />
+  </project>
+  <project path="kernel_device_modules-6.6" name="kernel-kernel_device_modules-6.6" remote="me" >
+    <linkfile src="build.config.lagos" dest="build.config" />
+  </project>
+
+  <!-- Prebuilts -->
+  <project path="prebuilts/kernel-build-tools" name="kernel-prebuilts-kernel-build-tools" remote="mmi" />
+  <project path="prebuilts/clang/host/linux-x86" name="platform/prebuilts/clang/host/linux-x86" clone-depth="1" />
+  <project path="prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" name="platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" clone-depth="1" />
+  <project path="prebuilts/build-tools" name="platform/prebuilts/build-tools" clone-depth="1" />
+  <project path="prebuilts/clang-tools" name="platform/prebuilts/clang-tools" clone-depth="1" />
+  <project path="prebuilts/rust" name="platform/prebuilts/rust" clone-depth="1" />
+  <project path="prebuilts/jdk/jdk11" name="platform/prebuilts/jdk/jdk11" revision="build-tools-release" clone-depth="1" />
+  <project path="prebuilts/bazel/linux-x86_64" name="platform/prebuilts/bazel/linux-x86_64" clone-depth="1" />
+  <project path="prebuilts/ndk-r26" name="toolchain/prebuilts/ndk/r26" remote="aosp" revision="main-kernel-2025" clone-depth="1" />
+  <project path="prebuilts/ndk-r23" name="toolchain/prebuilts/ndk/r23" remote="aosp" revision="main-kernel-build-2023" clone-depth="1" />
+
+  <!-- External -->
+  <project path="external/libcap" name="platform/external/libcap" />
+  <project path="external/libcap-ng" name="platform/external/libcap-ng" />
+  <project path="external/bazel-skylib" name="platform/external/bazel-skylib" />
+  <project path="external/bazelbuild-rules_cc" name="platform/external/bazelbuild-rules_cc" />
+  <project path="external/bazelbuild-rules_license" name="platform/external/bazelbuild-rules_license" />
+  <project path="external/bazelbuild-rules_pkg" name="platform/external/bazelbuild-rules_pkg" revision="main-kernel" />
+  <project path="external/bazelbuild-rules_python" name="platform/external/bazelbuild-rules_python" />
+  <project path="external/bazelbuild-rules_rust" name="platform/external/bazelbuild-rules_rust" />
+  <project path="external/stardoc" name="platform/external/stardoc" />
+  <project path="external/python/absl-py" name="platform/external/python/absl-py" />
+  <project path="tools/mkbootimg" name="platform/system/tools/mkbootimg" />
+
+  <!-- mtk vendor kmodules -->
+  <project path="vendor/mediatek/kernel_modules/connectivity/bt/mt66xx" name="vendor-mediatek-kernel_modules-connectivity-bt-mt66xx" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/connectivity/bt/linux_v2" name="vendor-mediatek-kernel_modules-connectivity-bt-linux_v2" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/connectivity/common" name="vendor-mediatek-kernel_modules-connectivity-common" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/connectivity/connfem" name="vendor-mediatek-kernel_modules-connectivity-connfem" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/connectivity/conninfra" name="vendor-mediatek-kernel_modules-connectivity-conninfra" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/connectivity/fmradio" name="vendor-mediatek-kernel_modules-connectivity-fmradio" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/connectivity/gps" name="vendor-mediatek-kernel_modules-connectivity-gps" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/connectivity/wlan/adaptor" name="vendor-mediatek-kernel_modules-connectivity-wlan-adaptor" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m" name="vendor-mediatek-kernel_modules-connectivity-wlan-core-gen4m" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/gpu" name="vendor-mediatek-kernel_modules-gpu" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/met_drv_v3" name="vendor-mediatek-kernel_modules-met_drv_v3" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/udc" name="vendor-mediatek-kernel_modules-udc" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/mtkcam" name="vendor-mediatek-kernel_modules-mtkcam" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/afs_common_utils" name="vendor-mediatek-kernel_modules-afs_common_utils" remote="mmi" />
+
+  <!-- Doesn't exist for lagos
+  <project path="vendor/mediatek/kernel_modules/met_drv_v2" name="vendor-mediatek-kernel_modules-met_drv_v2" remote="mmi" />
+  <project path="vendor/mediatek/kernel_modules/connectivity/bt/mt76xx-sdio" name="vendor-mediatek-kernel_modules-connectivity-bt-mt76xx-sdio" remote="mmi" /> -->
+
+  <!-- Only for lagos -->
+  <project path="vendor/mediatek/kernel_modules/connectivity/wlan/core/gen3" name="vendor-mediatek-kernel_modules-connectivity-wlan-core-gen3" remote="mmi" />
+</manifest>
