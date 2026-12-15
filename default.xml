@@ -1,15 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <remote  name="aosp" fetch=".." review="https://android-review.googlesource.com/"/>
+  <remote name="aosp" fetch="https://android.googlesource.com/" review="https://android-review.googlesource.com/" />
+  <remote name="me" fetch="git@github.com:nisel11/" />
+
   <default revision="main-kernel-2026" remote="aosp" sync-j="4"/>
 
   <superproject name="kernel/superproject" remote="aosp" revision="common-android17-6.18"/>
 
   <project path="build/kernel" name="kernel/build" groups="ddk">
     <linkfile src="kleaf/bazel.sh" dest="tools/bazel"/>
-    <linkfile src="kleaf/bzlmod/bazel.MODULE.bazel" dest="MODULE.bazel"/>
   </project>
-  <project path="common" name="kernel/common" revision="android17-6.18"/>
+  <project path="build/bazel_common_rules" name="platform/build/bazel_common_rules" revision="android16-release" />
+  <project path="build/bazel_mgk_rules" name="android_kernel_build_bazel_mgk_rules" remote="me" revision="6.18" >
+    <linkfile src="bzlmod/mgk.MODULE.bazel" dest="MODULE.bazel" />
+    <linkfile src="kleaf/bazel.WORKSPACE" dest="WORKSPACE.bzlmod" />
+  </project>
+  <project path="kernel-6.18" name="kernel/common" revision="android17-6.18"/>
   <project path="common-modules/wonder" name="kernel/common-modules/wonder" revision="android17-6.18"/>
   <project path="common-modules/trusty" name="kernel/common-modules/trusty"/>
   <project path="common-modules/virtio-media" name="platform/external/virtio-media"/>
@@ -78,4 +84,11 @@
   <project path="prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9" name="platform/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9" clone-depth="1" />
   <project path="prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9" name="platform/prebuilts/gcc/linux-x86/x86/x86_64-linux-android-4.9" clone-depth="1" />
   <project path="u-boot" name="platform/external/u-boot" revision="u-boot-android17" />
+
+  <!-- mt6879 kernel sources -->
+  <project path="kernel_device_modules-6.18" name="android_kernel_motorola_tesla-modules" remote="me" revision="6.18" >
+    <linkfile src="build.config.tesla" dest="build.config" />
+  </project>
+  <project path="motorola/kernel/modules" name="android_kernel_motorola_tesla-motorola_modules" remote="me" revision="6.18" />
+  <project path="vendor/mediatek/kernel_modules" name="android_kernel_motorola_tesla-mediatek_modules" remote="me" revision="6.18" />
 </manifest>
